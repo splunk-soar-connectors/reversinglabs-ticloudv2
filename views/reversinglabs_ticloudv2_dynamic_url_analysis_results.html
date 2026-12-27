@@ -1,4 +1,4 @@
-{% extends 'widgets/widget_template.html' %}
+{% extends "widgets/widget_template.html" %}
 {% load custom_template %}
 {% block custom_title_prop %}
   {% if title_logo %}
@@ -56,7 +56,8 @@ and limitations under the License.
         text-align: center;
     }
 
-    #rl-target {
+    #rl-target,
+    #rl-target-base64 {
         padding-top: 0.5rem;
         text-transform: initial;
         font-size: 1.4rem;
@@ -136,7 +137,8 @@ and limitations under the License.
             <tr>
               <th colspan="2">
                 ReversingLabs dynamic analysis for URL
-                <div id="rl-target" class="main-grid">{{ data.requested_base64_url }}</div>
+                <div id="{% if data.requested_sha1_url != None %}rl-target-base64{% else %}rl-target{% endif %}"
+                     class="main-grid">{{ data.requested_base64_url }}</div>
               </th>
             </tr>
           {% endif %}
@@ -248,7 +250,9 @@ and limitations under the License.
               <td colspan="2">
                 <div class="tab">
                   {% for y in data.report.dropped_files %}
-                    <button class="tablinks" onclick="openPopup(event, '{{ y.sha1|escapejs }}')">{{ y.file_name }}</button>
+                    <button type="submit"
+                            class="tablinks"
+                            onclick="openPopup(event, '{{ y.sha1|escapejs }}')">{{ y.file_name }}</button>
                   {% endfor %}
                 </div>
               </td>
@@ -335,7 +339,9 @@ and limitations under the License.
               <td colspan="2">
                 <div class="tab">
                   {% for y in data.report.snort_alerts %}
-                    <button class="tablinks" onclick="openPopup(event, '{{ y.rule|escapejs }}')">{{ y.destination_ip }}</button>
+                    <button type="submit"
+                            class="tablinks"
+                            onclick="openPopup(event, '{{ y.rule|escapejs }}')">{{ y.destination_ip }}</button>
                   {% endfor %}
                 </div>
               </td>
@@ -380,7 +386,8 @@ and limitations under the License.
               <td colspan="2">
                 <div class="tab">
                   {% for y in data.report.signatures %}
-                    <button class="tablinks"
+                    <button type="submit"
+                            class="tablinks"
                             onclick="openPopup(event, '{{ y.sig_id|escapejs }}')">{{ y.sig_id }}</button>
                   {% endfor %}
                 </div>
@@ -425,7 +432,8 @@ and limitations under the License.
               <td colspan="2">
                 <div class="tab">
                   {% for y in data.report.network.dns %}
-                    <button class="tablinks"
+                    <button type="submit"
+                            class="tablinks"
                             onclick="openPopup(event, 'dns-{{ forloop.counter|escapejs }}')">DNS {{ forloop.counter }}</button>
                   {% endfor %}
                 </div>
@@ -479,7 +487,8 @@ and limitations under the License.
               <td colspan="2">
                 <div class="tab">
                   {% for y in data.report.network.tcp %}
-                    <button class="tablinks"
+                    <button type="submit"
+                            class="tablinks"
                             onclick="openPopup(event, 'tcp-{{ forloop.counter|escapejs }}')">TCP {{ forloop.counter }}</button>
                   {% endfor %}
                 </div>
@@ -526,7 +535,8 @@ and limitations under the License.
               <td colspan="2">
                 <div class="tab">
                   {% for y in data.report.network.udp %}
-                    <button class="tablinks"
+                    <button type="submit"
+                            class="tablinks"
                             onclick="openPopup(event, 'udp-{{ forloop.counter|escapejs }}')">UDP {{ forloop.counter }}</button>
                   {% endfor %}
                 </div>
@@ -573,7 +583,8 @@ and limitations under the License.
               <td colspan="2">
                 <div class="tab">
                   {% for y in data.report.network.url %}
-                    <button class="tablinks"
+                    <button type="submit"
+                            class="tablinks"
                             onclick="openPopup(event, 'url-{{ forloop.counter|escapejs }}')">URL {{ forloop.counter }}</button>
                   {% endfor %}
                 </div>
@@ -616,7 +627,8 @@ and limitations under the License.
               <td colspan="2">
                 <div class="tab">
                   {% for y in data.report.network.http %}
-                    <button class="tablinks"
+                    <button type="submit"
+                            class="tablinks"
                             onclick="openPopup(event, 'http-{{ forloop.counter|escapejs }}')">
                       HTTP {{ forloop.counter }}
                     </button>
@@ -694,9 +706,9 @@ and limitations under the License.
           {% endif %}
         </tbody>
       </table>
-    </div>
-  {% endif %}
-  <script>
+      </div>
+    {% endif %}
+    <script>
     function openPopup(evt, sha1) {
         var i, tabcontent, tablinks;
         tabcontent = document.getElementsByClassName("tabcontent");
@@ -714,5 +726,5 @@ and limitations under the License.
         document.getElementById(sha1).style.display = "block";
         evt.currentTarget.className += " active";
     }
-  </script>
+    </script>
 {% endblock %}

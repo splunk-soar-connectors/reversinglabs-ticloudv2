@@ -1,4 +1,4 @@
-{% extends 'widgets/widget_template.html' %}
+{% extends "widgets/widget_template.html" %}
 {% load custom_template %}
 {% block custom_title_prop %}
   {% if title_logo %}
@@ -114,7 +114,7 @@ and limitations under the License.
             <td>{{ x.threat_level }}</td>
             <td>{{ x.trust_factor }}</td>
             <td>
-              <font color={{ x.classification_color }}>{{ x.classification }}</font>
+              <span {% if x.classification_color %}style="color: {{ x.classification_color }}"{% endif %}>{{ x.classification }}</span>
             </td>
           </tr>
         {% endfor %}
