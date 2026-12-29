@@ -52,7 +52,6 @@ from ReversingLabs.SDK.ticloud import (
     YARARetroHunting,
 )
 
-
 # Our helper lib reversinglabs-sdk-py3 internally utilizes pypi requests (with named parameters) which is shadowed by Phantom
 # requests (which has renamed parameters (url>>uri), hence this workarounds
 old_get = phantom.requests.get

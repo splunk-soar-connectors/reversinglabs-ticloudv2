@@ -14,7 +14,6 @@
 # specific language governing permissions and limitations under the License.
 from urllib.parse import urlparse
 
-
 _DOWNLOAD_URL_FIELDS = ("pcap", "screenshots", "memory_strings", "dropped_files_url")
 
 
