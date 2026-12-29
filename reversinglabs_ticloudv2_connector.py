@@ -123,7 +123,9 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
     ACTION_ID_GET_LIST_USER_OVERRIDES_AGGREGATED = "get_list_user_overrides_aggregated"
     ACTION_ID_NETWORK_REPUTATION_USER_OVERRIDE = "network_reputation_user_override"
     ACTION_ID_FILE_REPUTATION_USER_OVERRIDE = "file_reputation_user_override"
-    ACTION_ID_LIST_ACTIVE_FILE_REPUTATION_USER_OVERRIDE = "list_active_file_reputation_user_overrides"
+    ACTION_ID_LIST_ACTIVE_FILE_REPUTATION_USER_OVERRIDE = (
+        "list_active_file_reputation_user_overrides"
+    )
     ACTION_ID_CUSTOMER_DAILY_USAGE = "customer_daily_usage"
     ACTION_ID_CUSTOMER_MONTHLY_USAGE = "customer_monthly_usage"
     ACTION_ID_CUSTOMER_MONTHRANGE_USAGE = "customer_monthrange_usage"
@@ -146,7 +148,9 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         if analysis_id in (None, ""):
             return None
         if not isinstance(analysis_id, str) or not cls.ANALYSIS_ID_PATTERN.fullmatch(analysis_id):
-            raise ValueError("analysis_id must contain only letters, numbers, underscores, or hyphens and be at most 128 characters")
+            raise ValueError(
+                "analysis_id must contain only letters, numbers, underscores, or hyphens and be at most 128 characters"
+            )
         return analysis_id
 
     def __init__(self):
@@ -249,10 +253,15 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         file_reputation = FileReputation(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
-        response = file_reputation.get_file_reputation(hash_input=param.get("hash"), extended_results=True, show_hashes_in_results=True)
+        response = file_reputation.get_file_reputation(
+            hash_input=param.get("hash"), extended_results=True, show_hashes_in_results=True
+        )
 
         # Using appname+unique_id from config
         app_config = self.get_config()
@@ -269,10 +278,15 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         advanced_search = AdvancedSearch(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
-        response = advanced_search.search_aggregated(query_string=param.get("query"), max_results=int(param.get("limit")))
+        response = advanced_search.search_aggregated(
+            query_string=param.get("query"), max_results=int(param.get("limit"))
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
 
@@ -284,7 +298,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         uri_statistics = URIStatistics(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         response = uri_statistics.get_uri_statistics(uri_input=param.get("uri"))
@@ -297,7 +314,12 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
     def _handle_av_scanners(self, action_result, param):
         self.debug_print("Action handler", self.get_action_identifier())
 
-        xref = AVScanners(host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT)
+        xref = AVScanners(
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
+        )
         response = xref.get_scan_results(hash_input=param.get("hash"))
 
         self.debug_print("Executed", self.get_action_identifier())
@@ -309,7 +331,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         rldata = FileAnalysis(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         response = rldata.get_analysis_results(hash_input=param.get("hash"))
 
@@ -322,9 +347,14 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         similarity = RHA1FunctionalSimilarity(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
-        response = similarity.get_similar_hashes_aggregated(hash_input=param.get("hash"), max_results=param.get("limit"))
+        response = similarity.get_similar_hashes_aggregated(
+            hash_input=param.get("hash"), max_results=param.get("limit")
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
 
@@ -336,7 +366,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         url_intelligence = URLThreatIntelligence(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         response = url_intelligence.get_url_report(url_input=param.get("url"))
 
@@ -356,7 +389,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         url_intelligence = URLThreatIntelligence(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         response = url_intelligence.get_downloaded_files_aggregated(
             url_input=param.get("url"),
@@ -377,7 +413,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         url_intelligence = URLThreatIntelligence(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         response = url_intelligence.get_latest_url_analysis_feed_aggregated(
             results_per_page=param.get("results_per_page"), max_results=param.get("max_results")
@@ -394,7 +433,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         url_intelligence = URLThreatIntelligence(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         response = url_intelligence.get_url_analysis_feed_from_date_aggregated(
@@ -413,7 +455,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         analyze_url = AnalyzeURL(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         response = analyze_url.submit_url(url_input=param.get("url"))
 
@@ -426,9 +471,14 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         uri_index = URIIndex(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
-        response = uri_index.get_uri_index_aggregated(uri_input=param.get("uri"), max_results=param.get("limit"))
+        response = uri_index.get_uri_index_aggregated(
+            uri_input=param.get("uri"), max_results=param.get("limit")
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
 
@@ -440,9 +490,14 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         imphash = ImpHashSimilarity(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
-        response = imphash.get_imphash_index_aggregated(imphash=param.get("imphash"), max_results=param.get("limit"))
+        response = imphash.get_imphash_index_aggregated(
+            imphash=param.get("imphash"), max_results=param.get("limit")
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
 
@@ -454,9 +509,14 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         sandbox = DynamicAnalysis(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
-        response = sandbox.detonate_sample(sample_sha1=param.get("sha1"), platform=param.get("platform"))
+        response = sandbox.detonate_sample(
+            sample_sha1=param.get("sha1"), platform=param.get("platform")
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
 
@@ -467,7 +527,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         sandbox = DynamicAnalysis(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         response = sandbox.detonate_url(url_string=param.get("url"), platform=param.get("platform"))
 
@@ -480,10 +543,15 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         sandbox = DynamicAnalysis(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         response = sandbox.get_dynamic_analysis_results(
-            sample_hash=param.get("sha1"), latest=param.get("latest"), analysis_id=self._validated_analysis_id(param)
+            sample_hash=param.get("sha1"),
+            latest=param.get("latest"),
+            analysis_id=self._validated_analysis_id(param),
         )
 
         self.debug_print("Executed", self.get_action_identifier())
@@ -494,7 +562,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         sandbox = DynamicAnalysis(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         url_input = param.get("url")
@@ -502,11 +573,15 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         # check if user provided sha1
         if re.match(r"^[a-fA-F0-9]*$", url_input):
             response = sandbox.get_dynamic_analysis_results(
-                url_sha1=url_input, latest=param.get("latest"), analysis_id=self._validated_analysis_id(param)
+                url_sha1=url_input,
+                latest=param.get("latest"),
+                analysis_id=self._validated_analysis_id(param),
             )
         else:
             response = sandbox.get_dynamic_analysis_results(
-                url=param.get("url"), latest=param.get("latest"), analysis_id=self._validated_analysis_id(param)
+                url=param.get("url"),
+                latest=param.get("latest"),
+                analysis_id=self._validated_analysis_id(param),
             )
 
         self.debug_print("Executed", self.get_action_identifier())
@@ -517,7 +592,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         reanalyze = ReanalyzeFile(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         reanalyze.renalyze_samples(sample_hashes=param.get("hash"))
 
@@ -548,7 +626,9 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
 
             response = requests.post(
                 url="{base_url}{ticloud_spex_url}{file_sha1}".format(
-                    base_url=base_url_with_schema, ticloud_spex_url=self.ticloud_spex_url, file_sha1=file["metadata"]["sha1"]
+                    base_url=base_url_with_schema,
+                    ticloud_spex_url=self.ticloud_spex_url,
+                    file_sha1=file["metadata"]["sha1"],
                 ),
                 auth=(self.ticloud_username, self.ticloud_password),
                 data=payload,
@@ -559,7 +639,9 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
             self.debug_print("Executed", self.get_action_identifier())
 
             if response.status_code != 200:
-                raise Exception(f"Unable to upload file to TitaniumCloud. Status code: {response.status_code}")
+                raise Exception(
+                    f"Unable to upload file to TitaniumCloud. Status code: {response.status_code}"
+                )
 
             if param.get("file_name"):
                 sample_name = param.get("file_name")
@@ -586,14 +668,19 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
             self.debug_print("Executed", self.get_action_identifier())
 
             if response.status_code != 200:
-                raise Exception(f"Unable to upload file meta to TitaniumCloud. Status code: {response.status_code}")
+                raise Exception(
+                    f"Unable to upload file meta to TitaniumCloud. Status code: {response.status_code}"
+                )
 
     # TCA-0201
     def _handle_get_file(self, action_result, param):
         self.debug_print("Action handler", self.get_action_identifier())
 
         file_download = FileDownload(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         response = file_download.download_sample(hash_input=param.get("hash"))
 
@@ -603,7 +690,9 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         with open(file_path, "wb") as file_obj:
             file_obj.write(response.content)
 
-        success, msg, _vault_id = vault.vault_add(file_location=file_path, container=self.get_container_id(), file_name=param.get("hash"))
+        success, msg, _vault_id = vault.vault_add(
+            file_location=file_path, container=self.get_container_id(), file_name=param.get("hash")
+        )
         if not success:
             raise Exception(f"Unable to store file in Vault. Error details: {msg}")
 
@@ -612,9 +701,14 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         yara = YARAHunting(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
-        response = yara.create_ruleset(ruleset_name=param.get("ruleset_name"), ruleset_text=param.get("ruleset_text"))
+        response = yara.create_ruleset(
+            ruleset_name=param.get("ruleset_name"), ruleset_text=param.get("ruleset_text")
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
 
@@ -625,7 +719,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         yara = YARAHunting(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         yara.delete_ruleset(ruleset_name=param.get("ruleset_name"))
 
@@ -636,7 +733,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         yara = YARAHunting(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         response = yara.get_ruleset_info(ruleset_name=param.get("ruleset_name"))
 
@@ -649,7 +749,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         yara = YARAHunting(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         response = yara.get_ruleset_text(ruleset_name=param.get("ruleset_name"))
 
@@ -662,9 +765,14 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         yara = YARAHunting(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
-        response = yara.yara_matches_feed(time_format=param.get("time_format"), time_value=param.get("time_value"))
+        response = yara.yara_matches_feed(
+            time_format=param.get("time_format"), time_value=param.get("time_value")
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
 
@@ -675,7 +783,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         yara_retro = YARARetroHunting(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         response = yara_retro.enable_retro_hunt(ruleset_name=param.get("ruleset_name"))
 
@@ -688,7 +799,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         yara_retro = YARARetroHunting(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         response = yara_retro.start_retro_hunt(ruleset_name=param.get("ruleset_name"))
 
@@ -701,7 +815,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         yara_retro = YARARetroHunting(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         response = yara_retro.check_status(ruleset_name=param.get("ruleset_name"))
 
@@ -714,7 +831,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         yara_retro = YARARetroHunting(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
         response = yara_retro.cancel_retro_hunt(ruleset_name=param.get("ruleset_name"))
 
@@ -727,9 +847,14 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         yara_retro = YARARetroHunting(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
-        response = yara_retro.yara_retro_matches_feed(time_format=param.get("time_format"), time_value=param.get("time_value"))
+        response = yara_retro.yara_retro_matches_feed(
+            time_format=param.get("time_format"), time_value=param.get("time_value")
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
 
@@ -740,10 +865,15 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         network_reputation = NetworkReputation(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
-        response = network_reputation.get_network_reputation(network_locations=list(param.get("network_locations").split()))
+        response = network_reputation.get_network_reputation(
+            network_locations=list(param.get("network_locations").split())
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
 
@@ -764,7 +894,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         list_user_override = NetworkReputationUserOverride(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         response = list_user_override.list_overrides(next_page_sha1=param.get("next_page_sha1"))
@@ -779,7 +912,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         override_list = NetworkReputationUserOverride(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         response = override_list.list_overrides_aggregated(max_results=param.get("max_results"))
@@ -792,7 +928,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         override_list = NetworkReputationUserOverride(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         list_override = [json.loads(param.get("override_list"))]
@@ -803,7 +942,9 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         else:
             remove_list = [json.loads(param.get("remove_overrides_list"))]
 
-        response = override_list.reputation_override(override_list=list_override, remove_overrides_list=remove_list)
+        response = override_list.reputation_override(
+            override_list=list_override, remove_overrides_list=remove_list
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
         action_result.add_data(response.json())
@@ -813,7 +954,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         overrides_list = FileReputationUserOverride(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         list_override_check = param.get("override_samples")
@@ -829,7 +973,9 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         else:
             remove_list = [json.loads(param.get("remove_overrides"))]
 
-        response = overrides_list.override_classification(override_samples=list_override, remove_override=remove_list)
+        response = overrides_list.override_classification(
+            override_samples=list_override, remove_override=remove_list
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
         action_result.add_data(response.json())
@@ -839,10 +985,15 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         list_user_override = FileReputationUserOverride(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
-        response = list_user_override.list_active_overrides(hash_type=param.get("hash_type"), start_hash=param.get("start_hash"))
+        response = list_user_override.list_active_overrides(
+            hash_type=param.get("hash_type"), start_hash=param.get("start_hash")
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
         action_result.add_data(response.json()["rl"])
@@ -854,10 +1005,15 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         customer_usage = CustomerUsage(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
-        response = customer_usage.daily_usage(single_date=param.get("date"), whole_company=param.get("company"))
+        response = customer_usage.daily_usage(
+            single_date=param.get("date"), whole_company=param.get("company")
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
         action_result.add_data(response.json()["rl"])
@@ -869,10 +1025,17 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         customer_usage = CustomerUsage(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
-        response = customer_usage.daily_usage(from_date=param.get("from_date"), to_date=param.get("to_date"), whole_company=param.get("company"))
+        response = customer_usage.daily_usage(
+            from_date=param.get("from_date"),
+            to_date=param.get("to_date"),
+            whole_company=param.get("company"),
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
         action_result.add_data(response.json()["rl"])
@@ -884,10 +1047,15 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         customer_usage = CustomerUsage(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
-        response = customer_usage.monthly_usage(single_month=param.get("month"), whole_company=param.get("company"))
+        response = customer_usage.monthly_usage(
+            single_month=param.get("month"), whole_company=param.get("company")
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
         action_result.add_data(response.json()["rl"])
@@ -899,11 +1067,16 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         customer_usage = CustomerUsage(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         response = customer_usage.monthly_usage(
-            from_month=param.get("from_month"), to_month=param.get("to_month"), whole_company=param.get("company")
+            from_month=param.get("from_month"),
+            to_month=param.get("to_month"),
+            whole_company=param.get("company"),
         )
 
         self.debug_print("Executed", self.get_action_identifier())
@@ -916,7 +1089,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         customer_usage = CustomerUsage(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         response = customer_usage.active_yara_rulesets()
@@ -931,7 +1107,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         customer_usage = CustomerUsage(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         response = customer_usage.quota_limits(whole_company=param.get("company"))
@@ -946,7 +1125,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         domain_report = DomainThreatIntelligence(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         response = domain_report.get_domain_report(domain=param.get("domain"))
@@ -968,7 +1150,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         downloaded_files = DomainThreatIntelligence(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         response = downloaded_files.get_downloaded_files(
@@ -988,10 +1173,17 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         domain = DomainThreatIntelligence(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
-        response = domain.urls_from_domain(domain=param.get("domain"), page_string=param.get("page"), results_per_page=param.get("limit"))
+        response = domain.urls_from_domain(
+            domain=param.get("domain"),
+            page_string=param.get("page"),
+            results_per_page=param.get("limit"),
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
         action_result.add_data(response.json()["rl"])
@@ -1003,11 +1195,16 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         resolutions = DomainThreatIntelligence(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         response = resolutions.domain_to_ip_resolutions(
-            domain=param.get("domain"), page_string=param.get("page"), results_per_page=param.get("limit")
+            domain=param.get("domain"),
+            page_string=param.get("page"),
+            results_per_page=param.get("limit"),
         )
 
         self.debug_print("Executed", self.get_action_identifier())
@@ -1020,10 +1217,17 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         domains = DomainThreatIntelligence(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
-        response = domains.related_domains(domain=param.get("domain"), page_string=param.get("page"), results_per_page=param.get("limit"))
+        response = domains.related_domains(
+            domain=param.get("domain"),
+            page_string=param.get("page"),
+            results_per_page=param.get("limit"),
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
         action_result.add_data(response.json()["rl"])
@@ -1035,7 +1239,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         ip_report = IPThreatIntelligence(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         response = ip_report.get_ip_report(ip_address=param.get("ip_address"))
@@ -1057,7 +1264,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         downloaded_files = IPThreatIntelligence(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         response = downloaded_files.get_downloaded_files(
@@ -1078,10 +1288,17 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         ip_urls = IPThreatIntelligence(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
-        response = ip_urls.urls_from_ip(ip_address=param.get("ip_address"), page_string=param.get("page"), results_per_page=param.get("limit"))
+        response = ip_urls.urls_from_ip(
+            ip_address=param.get("ip_address"),
+            page_string=param.get("page"),
+            results_per_page=param.get("limit"),
+        )
 
         self.debug_print("Executed", self.get_action_identifier())
         action_result.add_data(response.json()["rl"])
@@ -1093,11 +1310,16 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         resolutions = IPThreatIntelligence(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         response = resolutions.ip_to_domain_resolutions(
-            ip_address=param.get("ip_address"), page_string=param.get("page"), results_per_page=param.get("limit")
+            ip_address=param.get("ip_address"),
+            page_string=param.get("page"),
+            results_per_page=param.get("limit"),
         )
 
         self.debug_print("Executed", self.get_action_identifier())
@@ -1109,7 +1331,10 @@ class ReversinglabsTitaniumCloudV2Connector(BaseConnector):
         self.debug_print("Action handler", self.get_action_identifier())
 
         file_reputation = FileReputation(
-            host=self.ticloud_base_url, username=self.ticloud_username, password=self.ticloud_password, user_agent=self.USER_AGENT
+            host=self.ticloud_base_url,
+            username=self.ticloud_username,
+            password=self.ticloud_password,
+            user_agent=self.USER_AGENT,
         )
 
         file_reputation.get_file_reputation(

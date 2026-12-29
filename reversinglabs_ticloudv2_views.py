@@ -44,7 +44,9 @@ def file_reputation(provides, all_app_runs, context):
 
             malware_presence = result.get_data()[0].get("rl", {}).get("malware_presence")
             data["malware_presence"] = malware_presence
-            data["classification_color"] = color_code_classification(malware_presence.get("status").upper())
+            data["classification_color"] = color_code_classification(
+                malware_presence.get("status").upper()
+            )
 
             context["data"] = data
             context["summary"] = result.get_summary()
@@ -120,7 +122,9 @@ def url_downloaded_files(provides, all_app_runs, context):
         for result in action_results:
             context["data"] = result.get_data()
             for x in context["data"]:
-                x["classification_color"] = color_code_classification(x.get("classification").upper())
+                x["classification_color"] = color_code_classification(
+                    x.get("classification").upper()
+                )
 
             context["param"] = result.get_param()
     return "views/reversinglabs_ticloudv2_url_downloaded_files.html"
@@ -178,7 +182,9 @@ def dynamic_analysis_results(provides, all_app_runs, context):
 
             report_base = result.get_data()[0].get("rl", {})
             data["report_base"] = report_base
-            data["classification_color"] = color_code_classification(report_base.get("report").get("classification", "NO_THREATS_FOUND"))
+            data["classification_color"] = color_code_classification(
+                report_base.get("report").get("classification", "NO_THREATS_FOUND")
+            )
 
             context["data"] = data
             context["param"] = result.get_param()
@@ -193,20 +199,26 @@ def dynamic_url_analysis_results(provides, all_app_runs, context):
             data["report"] = _sanitize_download_urls(data.get("report"))
 
             # Color code for general report
-            data["classification_color"] = color_code_classification(data.get("report").get("classification"))
+            data["classification_color"] = color_code_classification(
+                data.get("report").get("classification")
+            )
 
             # Color code for each dropped file entry
             dropped_files = data.get("report").get("dropped_files")
 
             if dropped_files is not None:
                 for df in dropped_files:
-                    df["classification_color_dropped_files"] = color_code_classification(df.get("classification"))
+                    df["classification_color_dropped_files"] = color_code_classification(
+                        df.get("classification")
+                    )
 
                     # get color coding for entries in merged report
                     if df.get("analysis_ids"):
                         analysis_ids = df.get("analysis_ids")
                         for an_id in analysis_ids:
-                            an_id["classification_color_dropped_files_merged"] = color_code_classification(an_id.get("classification"))
+                            an_id["classification_color_dropped_files_merged"] = (
+                                color_code_classification(an_id.get("classification"))
+                            )
 
             context["data"] = data
             context["param"] = result.get_param()
@@ -220,7 +232,9 @@ def advanced_search(provides, all_app_runs, context):
             context["results_found"] = f"Results found: {len(result.get_data())!s}"
             data = result.get_data()
             for x in data:
-                x["classification_color"] = color_code_classification(x.get("classification").upper())
+                x["classification_color"] = color_code_classification(
+                    x.get("classification").upper()
+                )
 
             context["data"] = data
             context["param"] = result.get_param()
@@ -234,7 +248,9 @@ def functional_similarity(provides, all_app_runs, context):
             context["results_found"] = f"Results found: {len(result.get_data())!s}"
             data = result.get_data()
             for x in data:
-                x["classification_color"] = color_code_classification(x.get("classification").upper())
+                x["classification_color"] = color_code_classification(
+                    x.get("classification").upper()
+                )
 
             context["data"] = data
             context["param"] = result.get_param()
@@ -340,7 +356,9 @@ def domain_report(provides, all_app_runs, context):
 
             if reputations is not None:
                 for x in reputations:
-                    x["classification_color"] = color_code_classification(x.get("detection").upper())
+                    x["classification_color"] = color_code_classification(
+                        x.get("detection").upper()
+                    )
 
             context["data"] = data
             context["param"] = result.get_param()
@@ -361,7 +379,9 @@ def domain_downloaded_files(provides, all_app_runs, context):
 
             if downloaded_files is not None:
                 for x in downloaded_files:
-                    x["classification_color"] = color_code_classification(x.get("classification").upper())
+                    x["classification_color"] = color_code_classification(
+                        x.get("classification").upper()
+                    )
 
             context["data"] = data
             context["param"] = result.get_param()
@@ -381,7 +401,9 @@ def ip_report(provides, all_app_runs, context):
 
             if reputations is not None:
                 for x in reputations:
-                    x["classification_color"] = color_code_classification(x.get("detection").upper())
+                    x["classification_color"] = color_code_classification(
+                        x.get("detection").upper()
+                    )
 
             context["data"] = data
             context["param"] = result.get_param()
@@ -402,7 +424,9 @@ def ip_downloaded_files(provides, all_app_runs, context):
 
             if downloaded_files is not None:
                 for x in downloaded_files:
-                    x["classification_color"] = color_code_classification(x.get("classification").upper())
+                    x["classification_color"] = color_code_classification(
+                        x.get("classification").upper()
+                    )
 
             context["data"] = data
             context["param"] = result.get_param()
@@ -417,7 +441,11 @@ def color_code_classification(classification):
         color = "red"
     elif classification == "SUSPICIOUS":
         color = "orange"
-    elif classification == "KNOWN" or classification == "CLEAN" or classification == "NO_THREATS_FOUND":
+    elif (
+        classification == "KNOWN"
+        or classification == "CLEAN"
+        or classification == "NO_THREATS_FOUND"
+    ):
         color = "green"
 
     return color
