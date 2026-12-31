@@ -4,7 +4,7 @@ Publisher: ReversingLabs <br>
 Connector Version: 1.5.0 <br>
 Product Vendor: Reversinglabs <br>
 Product Name: TitaniumCloud <br>
-Minimum Product Version: 6.1.1
+Minimum Product Version: 7.0.0
 
 App integrates with ReversingLabs TitaniumCloud APIs delivering targeted file and malware intelligence for threat identification, analysis, intelligence development, and threat hunting services
 

@@ -7,7 +7,7 @@
     "logo": "logo_reversinglabs_ticloudv2.svg",
     "logo_dark": "logo_reversinglabs_ticloudv2_dark.svg",
     "product_name": "TitaniumCloud",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "publisher": "ReversingLabs",
     "contributors": [
@@ -20,7 +20,7 @@
     "utctime_updated": "2026-10-21T16:49:58.880521Z",
     "package_name": "phantom_reversinglabs_ticloudv2",
     "main_module": "reversinglabs_ticloudv2_connector.py",
-    "min_phantom_version": "6.1.1",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": false,
     "app_wizard_version": "1.0.0",
     "configuration": {
@@ -4332,14 +4332,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": [
-            {
-                "module": "reversinglabs_sdk_py3",
-                "input_file": "wheels/py3/reversinglabs_sdk_py3-2.5.4-py3-none-any.whl"
-            }
-        ]
-    },
     "pip313_dependencies": {
         "wheel": [
             {
