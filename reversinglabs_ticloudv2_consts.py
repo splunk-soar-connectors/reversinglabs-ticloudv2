@@ -1,4 +1,4 @@
-# File: reversinglabs_ticloudv2_consts.py
+# This source file is reversinglabs_ticloudv2_consts.py.
 #
 # Copyright (c) ReversingLabs, 2024-2026
 #
